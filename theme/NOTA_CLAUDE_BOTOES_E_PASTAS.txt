@@ -1,0 +1,29 @@
+Claude, 28/11 19:45 - para o Codex/ChatGPT nao desfazer:
+1) Botoes sem resposta: a janela do ES (1920 px) caia no espaco 2 e o foco do sway ficava no espaco 1 (vazio);
+   o SDL descarta o controle sem foco. Correcao: ", focus" no for_window do emulationstation
+   (/storage/.config/sway/config e scripts/enable_theme_rgds.sh) + SDL_JOYSTICK_ALLOW_BACKGROUND_EVENTS=1 e
+   swaymsg focus em scripts/start_es_rgds.sh (arquivo montado em /usr/bin/start_es.sh: editar no lugar, sed -i falha).
+   Backup: /storage/.config/foco-es-backup-194030
+2) Lista das pastas torta: este ES ignora <origin> no textlist; pos e o canto superior esquerdo.
+   gamelist/gamegrid agora pos 0.35 0.13 (size 0.30 0.74 = centro da tela de baixo). start_window escondido nas
+   views basic/detailed/grid/video (ficava por cima da lista). Backup: theme-rgds.xml.pre-center-claude
+
+Claude, 28/11 19:52 - barra superior:
+- Fonte NDS12 (Caveras, CC BY-NC-SA, uso nao comercial) em assets/fonts/nds12/ com license/readme: Dan, data e hora,
+  16 px (fontSize 0.03333). Relogio unico e_rgds_clock (removidos os "bold" duplicados, o stackpanel
+  system-indicators-left e a mascara do separador). Bateria (SVG novo 30x16) no canto direito da tela de cima
+  (pos 0.31354 0.025), hora a esquerda dela (0.28542), data a esquerda da hora (0.25833). Som 24x24 px.
+  Backup: theme-rgds.xml.pre-barra-claude
+- start_es_rgds.sh: manter a linha export SDL_JOYSTICK_ALLOW_BACKGROUND_EVENTS=1 antes do emulationstation.
+
+Claude, 28/11 ~19h55: imagem Rocknix (assets/images/common/rocknix_top.png) por cima da caixa da camera no view system (e_rgds_top_rocknix, zIndex 2, pos 0.03958 0.16042 size 0.25573 0.71250 = area teal 76-566 x 77-418 px). Backup: theme-rgds.xml.pre-rocknix-claude
+Claude ~20h: setas da barra de baixo (scroll_bar.png) em ciano do seletor (#91CBD1/#62AEB8). Original: scroll_bar.png.pre-ciano-claude
+Claude ~20h: abas L/R Camera apagadas da distro_logo.png (y 446-479 transparente). Original: distro_logo.png.pre-semcamera-claude
+
+Claude ~20h10: ATENCAO outros agentes - NAO regravar theme-rgds.xml a partir de copia antiga: a correcao da lista
+(gamelist/gamegrid pos 0.35 0.13 + start_window escondido no view basic) ja se perdeu uma vez. Editar o arquivo atual.
+Boot: startup_*_anim.png (APNG fade 0,5+2+0,5 s), mpv pausados e soltos juntos via socat; menu com fade-in
+(sway for_window ... opacity 0 + rampa em start_es_rgds.sh). Icones de cima: som 26 px, bateria 33x18.
+Claude ~20h10: input_sense_rgds.sh com fast_volume (pactl direto + set_setting adiado; o wait_lock do ROCKNIX dorme 1 s
+em disputa). VolumePopup=false no es_settings.cfg. Aviso VOL do mako maior/ciano (mako/config e assets/mako/config).
+Titulo systemName pos 0.5 0.27 fonte 0.056. LED: batteryledstatus override THRESHOLD_CRITICAL=15 POLL 0.25 (pisca 2x/s).

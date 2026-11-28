@@ -1,0 +1,25 @@
+max-visible=1
+layer=overlay
+font=monospace 30
+text-color=#ffffff
+text-alignment=center
+background-color=#000000
+border-size=0
+border-radius=10
+default-timeout=1500
+anchor=top-center
+width=500
+
+[summary~="^VOL"]
+font=FOT-RodinNTLG Pro DB 24
+text-color=#2f5d56
+text-alignment=center
+background-color=#ffffffff
+border-size=4
+border-color=#91cbd1
+border-radius=14
+default-timeout=1400
+width=420
+height=84
+padding=14
+progress-color=#91cbd1

@@ -1,0 +1,404 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<theme defaultTransition="instant" defaultView="system">
+    <formatVersion>7</formatVersion>
+    <view name="screen">
+        <controllerActivity name="controllerActivity">
+            <visible>false</visible>
+        </controllerActivity>
+        <batteryIndicator name="batteryIndicator">
+            <visible>false</visible>
+        </batteryIndicator>
+        <text name="clock">
+            <pos>1 1</pos>
+        </text>
+    </view>
+    <view name="system, gamecarousel, basic, detailed, grid, video">
+        <image name="background" extra="true">
+            <pos>0 0</pos>
+            <size>1 1</size>
+            <path>${themePath}/assets/images/common/background.png</path>
+            <zIndex>0</zIndex>
+        </image>
+        <batteryIndicator name="batteryIndicator">
+            <visible>false</visible>
+        </batteryIndicator>
+        <text name="e_rgds_date" extra="true">
+            <text>28/11</text>
+            <pos>0.25208 0.0167</pos>
+            <size>0.025 0.05</size>
+            <fontPath>${themePath}/assets/fonts/nds12/NDS12.ttf</fontPath>
+            <fontSize>0.03333</fontSize>
+            <color>444444FF</color>
+            <alignment>left</alignment>
+            <zIndex>20</zIndex>
+        </text>
+        <clock name="e_rgds_clock" extra="true">
+            <pos>0.28073 0.00625</pos>
+            <size>0.025 0.05</size>
+            <fontPath>${themePath}/assets/fonts/nds12/NDS12.ttf</fontPath>
+            <fontSize>0.03333</fontSize>
+            <color>444444FF</color>
+            <alignment>left</alignment>
+            <zIndex>21</zIndex>
+        </clock>
+        <stackpanel name="system-indicators-right" extra="true">
+            <orientation>horizontal</orientation>
+            <reverse>true</reverse>
+            <w>0.01719</w>
+            <h>0.0375</h>
+            <pos>0.31198 0.02292</pos>
+            <separator>0</separator>
+            <batteryIcon name="system-battery-icon">
+                <maxSize>1 1</maxSize>
+                <full>${themePath}/assets/images/common/battery_icon_100.svg</full>
+                <at75>${themePath}/assets/images/common/battery_icon_75.svg</at75>
+                <at50>${themePath}/assets/images/common/battery_icon_50.svg</at50>
+                <at25>${themePath}/assets/images/common/battery_icon_25.svg</at25>
+                <empty>${themePath}/assets/images/common/battery_icon_0.svg</empty>
+                <incharge>${themePath}/assets/images/common/battery_icon_charging.svg</incharge>
+            </batteryIcon>
+        </stackpanel>
+        <image name="e_rgds_volume" extra="true">
+            <path>${themePath}/assets/images/common/volume.svg</path>
+            <pos>0.00365 0.01458</pos>
+            <size>0.01354 0.05417</size>
+            <zIndex>21</zIndex>
+        </image>
+        <text name="e_rgds_user" extra="true">
+            <text>Dan</text>
+            <pos>0.02083 0.0167</pos>
+            <size>0.05 0.05</size>
+            <fontPath>${themePath}/assets/fonts/nds12/NDS12.ttf</fontPath>
+            <fontSize>0.03333</fontSize>
+            <color>444444FF</color>
+            <alignment>left</alignment>
+            <zIndex>21</zIndex>
+        </text>
+        <image name="left_tab_image" extra="true">
+            <path>${themePath}/assets/images/common/left_tab.png</path>
+            <pos>0 0.85</pos>
+            <size>0.0833 0.15</size>
+            <zIndex>1</zIndex>
+            <visible>false</visible>
+        </image>
+        <text name="left_tab_text" extra="true">
+            <text>Prev</text>
+            <pos>0.03 0.885</pos>
+            <fontPath>${themePath}/assets/fonts/dsi_font.otf</fontPath>
+            <fontSize>0.05</fontSize>
+            <color>333333FF</color>
+            <alignment>left</alignment>
+            <zIndex>2</zIndex>
+            <visible>false</visible>
+        </text>
+        <image name="right_tab_image" extra="true">
+            <path>${themePath}/assets/images/common/right_tab.png</path>
+            <pos>0.25 0.85</pos>
+            <size>0.0833 0.15</size>
+            <zIndex>1</zIndex>
+            <visible>false</visible>
+        </image>
+        <text name="right_tab_text" extra="true">
+            <text>Next</text>
+            <pos>0.266 0.885</pos>
+            <fontPath>${themePath}/assets/fonts/dsi_font.otf</fontPath>
+            <fontSize>0.05</fontSize>
+            <color>333333FF</color>
+            <alignment>right</alignment>
+            <zIndex>2</zIndex>
+            <visible>false</visible>
+        </text>
+        <image name="text_bubble" extra="true">
+            <path>${themePath}/assets/images/common/text_bubble.png</path>
+            <pos>0.5 0.3</pos>
+            <origin>0.5 0.5</origin>
+            <size>0.2667 0.45</size>
+            <zIndex>56</zIndex>
+            <visible>false</visible>
+        </image>
+        <image name="start_window" extra="true">
+            <path>${themePath}/assets/images/common/start_window.png</path>
+            <pos>0.5 0.67</pos>
+            <origin>0.5 0.5</origin>
+            <maxSize>0.12 0.32</maxSize>
+            <zIndex>55</zIndex>
+        </image>
+        <image name="scroll_bar" extra="true">
+            <path>${themePath}/assets/images/common/scroll_bar.png</path>
+            <pos>0.5 0.95</pos>
+            <origin>0.5 0.5</origin>
+            <size>0.3333 0.1</size>
+            <zIndex>1</zIndex>
+        </image>
+        <helpsystem name="help">
+            <textColor>00000000</textColor>
+            <iconColor>00000000</iconColor>
+        </helpsystem>
+    </view>
+    <view name="system">
+        <image name="distro_logo" extra="true">
+            <path>${themePath}/assets/images/common/distro_logo.png</path>
+            <pos>0.167 0.5</pos>
+            <origin>0.5 0.5</origin>
+            <maxSize>0.3333 0.95</maxSize>
+            <zIndex>1</zIndex>
+        </image>
+        <image name="e_rgds_top_rocknix" extra="true">
+            <path>${themePath}/assets/images/common/rocknix_top.png</path>
+            <pos>0.03958 0.16042</pos>
+            <size>0.25573 0.71250</size>
+            <zIndex>2</zIndex>
+        </image>
+        <carousel name="systemcarousel">
+            <type>horizontal</type>
+            <pos>0.5 0.64</pos>
+            <origin>0.5 0.5</origin>
+            <size>0.3333 0.25</size>
+            <logoSize>0.1 0.17</logoSize>
+            <logoScale>1</logoScale>
+            <color>00000000</color>
+            <maxLogoCount>5</maxLogoCount>
+            <zIndex>50</zIndex>
+            <defaultTransition>instant</defaultTransition>
+            <scrollSound>${themePath}/assets/sounds/dsi-back.wav</scrollSound>
+            <minLogoOpacity>1</minLogoOpacity>
+            <systemInfoDelay>0</systemInfoDelay>
+        </carousel>
+        <text name="logoText">
+            <fontPath>${themePath}/assets/fonts/dsi_font.otf</fontPath>
+            <forceUppercase>true</forceUppercase>
+            <fontSize>0.03</fontSize>
+            <storyboard>
+                <animation event="scroll" property="scale" />
+            </storyboard>
+        </text>
+        <text name="systemName" extra="true">
+            <text>Anbernic RGDSi Menu</text>
+            <pos>0.5 0.27</pos>
+            <origin>0.5 0.5</origin>
+            <size>0.3 0.12</size>
+            <fontPath>${themePath}/assets/fonts/dsi_font.otf</fontPath>
+            <fontSize>0.056</fontSize>
+            <color>D4D4D4FF</color>
+            <alignment>center</alignment>
+            <zIndex>57</zIndex>
+        </text>
+        <text name="systemInfo">
+            <pos>0.5 0.35</pos>
+            <origin>0.5 0.5</origin>
+            <size>0.2333 0.3</size>
+            <fontPath>${themePath}/assets/fonts/dsi_font.otf</fontPath>
+            <fontSize>0.025</fontSize>
+            <color>333333FF</color>
+            <alignment>center</alignment>
+            <zIndex>53</zIndex>
+            <visible>false</visible>
+        </text>
+        <image name="logo">
+            <path>${themePath}/assets/images/systems/default.png</path>
+            <path>${themePath}/assets/images/systems/${system.theme}.png</path>
+            <image name="menu_slot" extra="true">
+                <path>${themePath}/assets/images/common/menu_slot.png</path>
+                <scale>1.45</scale>
+                <scaleOrigin>0.5 0.35</scaleOrigin>
+            </image>
+            <storyboard>
+                <animation event="scroll" property="scale" />
+            </storyboard>
+        </image>
+    </view>
+    <view name="gamecarousel">
+        <sound name="launch">
+            <path>${themePath}/assets/sounds/dsi-decide.wav</path>
+        </sound>
+        <image name="preview_panel" extra="true">
+            <path>${themePath}/assets/images/common/preview_panel.png</path>
+            <pos>0.167 0.45</pos>
+            <origin>0.5 0.5</origin>
+            <size>0.2667 0.65</size>
+            <zIndex>1</zIndex>
+        </image>
+        <video name="md_video">
+            <pos>0.167 0.45</pos>
+            <origin>0.5 0.5</origin>
+            <maxSize>0.35 0.6</maxSize>
+            <effect>none</effect>
+            <delay>3</delay>
+            <showSnapshotNoVideo>true</showSnapshotNoVideo>
+            <showSnapshotDelay>true</showSnapshotDelay>
+            <snapshotSource>image</snapshotSource>
+            <zIndex>2</zIndex>
+        </video>
+        <text name="logoText">
+            <visible>false</visible>
+        </text>
+        <text name="systemNameFromGame" extra="true">
+            <pos>0.1667 0.9</pos>
+            <size>0.15 0.11</size>
+            <origin>0.5 0.5</origin>
+            <text>{game:system:collection} ? proper({game:system:fullName}) : {game:system:fullName}</text>
+            <alignment>center</alignment>
+            <fontPath>${themePath}/assets/fonts/dsi_font.otf</fontPath>
+            <fontSize>0.05</fontSize>
+        </text>
+        <gamecarousel name="gamecarousel">
+            <type>horizontal</type>
+            <pos>0.5 0.64</pos>
+            <origin>0.5 0.5</origin>
+            <size>0.3333 0.315</size>
+            <logoScale>1</logoScale>
+            <color>00000000</color>
+            <maxLogoCount>5</maxLogoCount>
+            <zIndex>50</zIndex>
+            <scrollSound>${themePath}/assets/sounds/dsi-back.wav</scrollSound>
+            <minLogoOpacity>1</minLogoOpacity>
+        </gamecarousel>
+        <image name="gamecarouselLogo">
+            <origin>0.5 0.5</origin>
+            <image name="game_slot" extra="true">
+                <path>${themePath}/assets/images/common/game_slot.png</path>
+                <pos>0.05 0</pos>
+                <pos if="${system.fullName} == 'Tools'">0.1175 0</pos>
+                <size>0.9 1</size>
+                <size if="${system.fullName} == 'Tools'">0.775 1</size>
+                <scale>1.5</scale>
+                <scaleOrigin>0.5 0.4</scaleOrigin>
+            </image>
+            <storyboard>
+                <animation property="scale" />
+            </storyboard>
+        </image>
+        <text name="md_name">
+            <pos>0.5 0.15</pos>
+            <origin>0.5 0.5</origin>
+            <size>0.2333 0.1</size>
+            <fontPath>${themePath}/assets/fonts/dsi_font.otf</fontPath>
+            <fontSize>0.04</fontSize>
+            <color>333333FF</color>
+            <alignment>center</alignment>
+            <zIndex>57</zIndex>
+        </text>
+        <text name="md_description">
+            <pos>0.5 0.31</pos>
+            <origin>0.5 0.5</origin>
+            <size>0.2333 0.22</size>
+            <fontPath>${themePath}/assets/fonts/dsi_font.otf</fontPath>
+            <fontSize>0.03</fontSize>
+            <color>555555FF</color>
+            <alignment>center</alignment>
+            <zIndex>57</zIndex>
+        </text>
+        <text name="gamecarouselLogoText">
+            <fontSize>0.022</fontSize>
+            <fontPath>${themePath}/assets/fonts/dsi_font.otf</fontPath>
+            <storyboard>
+                <animation event="scroll" property="scale" />
+            </storyboard>
+            <color>555555FF</color>
+        </text>
+    </view>
+    <view name="basic, detailed, grid, video">
+        <image name="start_window">
+            <visible>false</visible>
+        </image>
+        <image name="background">
+            <path>${themePath}/assets/images/common/background.png</path>
+            <pos>0 0</pos>
+            <size>1 1</size>
+            <zIndex>0</zIndex>
+        </image>
+        <image name="e_folder_preview_frame" extra="true">
+            <path>${themePath}/assets/images/common/folder_preview_panel.png</path>
+            <pos>0.167 0.5</pos>
+            <origin>0.5 0.5</origin>
+            <maxSize>0.3333 0.95</maxSize>
+            <zIndex>10</zIndex>
+        </image>
+        <image name="e_folder_system_logo" extra="true">
+            <path>${themePath}/assets/images/systems/${system.theme}.png</path>
+            <pos>0.167 0.47</pos>
+            <origin>0.5 0.5</origin>
+            <maxSize>0.105 0.27</maxSize>
+            <zIndex>30</zIndex>
+        </image>
+        <text name="md_name">
+            <pos>0.167 0.84</pos>
+            <origin>0.5 0.5</origin>
+            <size>0.28 0.07</size>
+            <alignment>center</alignment>
+            <fontPath>${themePath}/assets/fonts/dsi_font.otf</fontPath>
+            <fontSize>0.032</fontSize>
+            <color>4f8983FF</color>
+            <zIndex>42</zIndex>
+        </text>
+        <textlist name="gamelist">
+            <pos>0.35 0.13</pos>
+            <size>0.30 0.74</size>
+            <selectorImagePath>${themePath}/assets/images/common/folder_selector.png</selectorImagePath>
+            <selectorHeight>0.078</selectorHeight>
+            <selectorColor>FFFFFFFF</selectorColor>
+            <selectedColor>344a49FF</selectedColor>
+            <primaryColor>555555FF</primaryColor>
+            <secondaryColor>508f89FF</secondaryColor>
+            <fontPath>${themePath}/assets/fonts/dsi_font.otf</fontPath>
+            <fontSize>0.038</fontSize>
+            <lineSpacing>1.28</lineSpacing>
+            <alignment>center</alignment>
+            <scrollSound>${themePath}/assets/sounds/dsi-back.wav</scrollSound>
+            <zIndex>20</zIndex>
+        </textlist>
+        <imagegrid name="gamegrid">
+            <pos>0.35 0.13</pos>
+            <size>0.30 0.74</size>
+            <margin>0.012 0.025</margin>
+            <autoLayout>4 3</autoLayout>
+            <imageSource>image</imageSource>
+            <gameImage>${themePath}/assets/images/systems/${system.theme}.png</gameImage>
+            <folderImage>${themePath}/assets/images/systems/${system.theme}.png</folderImage>
+            <scrollSound>${themePath}/assets/sounds/dsi-back.wav</scrollSound>
+            <zIndex>20</zIndex>
+        </imagegrid>
+        <gridtile name="default">
+            <size>0.065 0.20</size>
+            <padding>0.008 0.012</padding>
+            <backgroundColor>F5F5F5FF</backgroundColor>
+            <backgroundCornerSize>18 18</backgroundCornerSize>
+        </gridtile>
+        <gridtile name="selected">
+            <size>0.065 0.20</size>
+            <padding>0.008 0.012</padding>
+            <backgroundColor>A7D3CAFF</backgroundColor>
+            <backgroundEdgeColor>FFFFFFFf</backgroundEdgeColor>
+            <backgroundCornerSize>18 18</backgroundCornerSize>
+        </gridtile>
+        <text name="gridtile">
+            <fontPath>${themePath}/assets/fonts/dsi_font.otf</fontPath>
+            <fontSize>0.018</fontSize>
+            <color>555555FF</color>
+            <alignment>center</alignment>
+        </text>
+        <text name="gridtile_selected">
+            <fontPath>${themePath}/assets/fonts/dsi_font.otf</fontPath>
+            <fontSize>0.019</fontSize>
+            <color>344a49FF</color>
+            <alignment>center</alignment>
+        </text>
+    </view>
+    <view name="menu">
+        <menuBackground name="menubg">
+            <color>F0F0F0FF</color>
+        </menuBackground>
+        <menuText name="menutext, menutitle, menufooter">
+            <fontSize>0.03</fontSize>
+            <fontPath>${themePath}/assets/fonts/dsi_font.otf</fontPath>
+        </menuText>
+        <menuTextSmall name="menutextsmall">
+            <fontSize>0.03</fontSize>
+            <fontPath>${themePath}/assets/fonts/dsi_font.otf</fontPath>
+        </menuTextSmall>
+        <menuGroup name="menugroup">
+            <fontSize>0.03</fontSize>
+            <fontPath>${themePath}/assets/fonts/dsi_font.otf</fontPath>
+        </menuGroup>
+    </view>
+</theme>
