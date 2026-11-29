@@ -30,6 +30,12 @@ ALWAYS_VISIBLE = {"3ds", "favorites", "recent", "lastplayed", "all"}
 
 
 def write_atomic(path, text):
+    path = Path(path)
+    try:
+        if path.read_text(encoding="utf-8") == text:
+            return  # unchanged: no write (this runs at every boot; SD writes are slow)
+    except OSError:
+        pass
     tmp = path.with_name(path.name + ".rgdsi-tmp")
     tmp.write_text(text, encoding="utf-8")
     os.replace(tmp, path)
@@ -84,6 +90,11 @@ def systems(undo=False, original=None):
         if old is None:
             return
         new_block = old.group(0)
+        # keep .sh launchers placed in 3ds after the install (e.g. native ports)
+        cur = re.search(r"<extension>(.*?)</extension>", block, re.DOTALL)
+        orig = re.search(r"<extension>(.*?)</extension>", new_block, re.DOTALL)
+        if cur and orig and ".sh" in cur.group(1).split() and ".sh" not in orig.group(1).split():
+            new_block = new_block.replace(orig.group(0), "<extension>" + orig.group(1).strip() + " .sh</extension>", 1)
     else:
         ext = re.search(r"<extension>(.*?)</extension>", block, re.DOTALL)
         if ext is None:
@@ -138,7 +149,7 @@ def visibility(undo=False):
     data = set_es_value(data, "string", "HiddenSystems", ";".join(sorted(new_hidden)))
     STATE_DIR.mkdir(parents=True, exist_ok=True)
     write_atomic(ES_SETTINGS, data)
-    AUTO_HIDDEN.write_text("\n".join(sorted(new_ours)) + "\n")
+    write_atomic(AUTO_HIDDEN, "\n".join(sorted(new_ours)) + "\n")
 
 
 # ---------------------------------------------------------------- sway

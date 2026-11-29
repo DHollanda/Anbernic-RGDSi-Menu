@@ -16,6 +16,8 @@ date_labels = [
 if not date_labels:
     raise SystemExit("The DSi date label was not found in the active theme")
 date_value = datetime.now().strftime("%d/%m")
+if all((label.findtext("text") or "") == date_value for label in date_labels):
+    raise SystemExit(0)  # same day: no write (runs at every boot; SD writes are slow)
 for date_label in date_labels:
     date_text = date_label.find("text")
     if date_text is None:

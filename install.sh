@@ -24,8 +24,8 @@ fi
     [ -f "$SRC_DIR/theme/theme.xml" ] || { echo "[RGDSi] ERROR: theme/ not found next to install.sh"; exit 1; }
 
     if [ "$(readlink -f "$SRC_DIR/theme")" != "$(readlink -f "$THEME_PATH")" ]; then
-        if [ -d "$THEME_PATH" ]; then
-            rm -rf "$STATE_DIR/theme-previous"
+        if [ -d "$THEME_PATH" ] && [ ! -d "$STATE_DIR/theme-previous" ]; then
+            # kept once (the theme as it was before the first install), not on every update
             cp -a "$THEME_PATH" "$STATE_DIR/theme-previous"
             echo "[RGDSi] previous theme saved in $STATE_DIR/theme-previous"
         fi

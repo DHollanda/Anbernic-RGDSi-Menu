@@ -44,6 +44,18 @@ done
 
 # ------------------------------------------------------------------ backups
 mkdir -p "$STATE_DIR" "$ORIGINAL_DIR" "$BACKUP_DIR"
+# Devices that ran an earlier build of this theme: its first backups hold the real ROCKNIX files.
+if [ ! -e "$ORIGINAL_DIR/sway-config" ]; then
+    for legacy in /storage/.config/dii-ess-aye-backup-[0-9]*-[0-9]*; do
+        [ -d "$legacy" ] || continue
+        for f in sway-config mako-config; do
+            if [ ! -e "$ORIGINAL_DIR/$f" ] && [ -f "$legacy/$f" ]; then cp -p "$legacy/$f" "$ORIGINAL_DIR/$f"; fi
+        done
+    done
+    if [ -f "$ES_DIR/es_systems.cfg.rgds-backup" ] && [ ! -e "$ORIGINAL_DIR/es_systems.cfg" ]; then
+        cp -p "$ES_DIR/es_systems.cfg.rgds-backup" "$ORIGINAL_DIR/es_systems.cfg"
+    fi
+fi
 backup() {  # backup <file> <name>
     [ -f "$1" ] || return 0
     [ -e "$ORIGINAL_DIR/$2" ] || cp -p "$1" "$ORIGINAL_DIR/$2"
