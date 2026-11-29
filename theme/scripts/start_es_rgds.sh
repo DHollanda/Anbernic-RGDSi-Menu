@@ -17,6 +17,13 @@ for core in /usr/lib/libretro/*_libretro.so; do
     ln -sfn "$core" "/tmp/cores/${core##*/}"
 done
 
+# ROCKNIX rewrites /storage/.config/sway/config at every boot (autostart/common/111-sway-init),
+# dropping the dual-screen rules. Put them back and reload sway before ES opens its window.
+SWAY_CONFIG=/storage/.config/sway/config
+SWAY_SUM=$(md5sum "$SWAY_CONFIG" 2>/dev/null)
+python3 /storage/.config/emulationstation/themes/dii-ess-aye/tools/rgdsi_config.py sway "$SWAY_CONFIG" >/dev/null 2>&1
+[ "$SWAY_SUM" = "$(md5sum "$SWAY_CONFIG" 2>/dev/null)" ] || swaymsg reload >/dev/null 2>&1 || true
+
 # ES renders one 1920px-wide canvas across the two adjacent 640px outputs.
 # Keep its launcher on workspace 1 (DSI-2) so the canvas spans both panels.
 swaymsg workspace 1 >/dev/null 2>&1 || true
@@ -96,7 +103,7 @@ export SDL_JOYSTICK_ALLOW_BACKGROUND_EVENTS=1
 
 # Claude: fade-in do menu (o sway abre a janela do ES com opacity 0; aqui sobe ate 1).
 (
-    for _ in $(seq 1 600); do
+    for _ in $(seq 1 2400); do  # up to 2 min: ES can take long to start on a slow card
         swaymsg -t get_tree 2>/dev/null | grep -q "\"app_id\": \"emulationstation\"" && break
         sleep 0.05
     done

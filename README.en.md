@@ -103,7 +103,7 @@ The uninstaller:
 |---|---|
 | `theme/` | `/storage/.config/emulationstation/themes/dii-ess-aye` |
 | — (created by the installer) | `/storage/.config/system.d/{essway,input,batteryledstatus}.service.d/rgdsi-menu.conf` |
-| — | `/storage/.config/sway/config` ("DSi dual-screen theme window placement" block) |
+| — | `/storage/.config/sway/config` ("DSi dual-screen theme window placement" block). ROCKNIX recreates this file at every boot, so the theme's launcher puts the block back before opening the menu. |
 | `theme/assets/mako/config` | `/storage/.config/mako/config` |
 | — | `/storage/.config/rgdsi-menu/` (backups, `original/`, name, log) |
 | `theme/tools/rgdsi_config.py` | edits to `es_settings.cfg`, `es_systems.cfg`, sway and volume |
