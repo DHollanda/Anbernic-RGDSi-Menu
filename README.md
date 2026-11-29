@@ -18,15 +18,26 @@ por Claude e Codex.
 - Aba **3DS** sempre visível, mesmo vazia (aceita `.3ds` e `.cia`).
 
 **No sistema** (tudo com backup e reversível pelo desinstalador)
-- **LED de bateria**: a detecção de carregamento continua no LED âmbar (de baixo). O LED de cima fica vermelho a
-  partir de 20% e **pisca em vermelho a partir de 15%** (o padrão do ROCKNIX é 5%). O estado é lido a cada
-  0,25 s, então o LED reage na hora ao ligar ou tirar o carregador.
-- **Volume rápido**: os botões de volume repetem mais rápido e sem travadas. Um aviso de volume no estilo DSi aparece
-  só no menu; durante os jogos não aparece nada.
+- **LED de bateria** (LED de cima, fora do carregador):
+
+  | Bateria | LED |
+  |---|---|
+  | acima de 20% | verde |
+  | 20% a 16% | vermelho |
+  | 15% a 11% | vermelho piscando devagar |
+  | 10% a 6% | vermelho piscando mais rápido |
+  | 5% a 3% | vermelho piscando bem rápido |
+  | 2% ou menos | vermelho fixo |
+
+  No carregador ele não pisca, e o LED âmbar (de baixo) mostra que está carregando. O estado é lido a cada 0,25 s,
+  então o LED reage na hora ao ligar ou tirar o carregador.
+- **Volume rápido**: o volume muda assim que você aperta + ou −, e os botões repetem mais rápido e sem travadas.
+  Um aviso de volume no estilo DSi aparece só no menu; durante os jogos não aparece nada.
 - **Interface original oculta**:
   - o popup de volume do EmulationStation e o aviso "Volume: X%" do ROCKNIX dão lugar ao aviso DSi;
   - a tela de carregamento do EmulationStation é substituída pela animação de boot;
-  - o menu de opções não cobre mais a tela inteira;
+  - o menu de opções não cobre mais a tela inteira, e os sliders (como os de volume) não passam por cima dos
+    textos;
   - a tela de baixo não é mais desligada no menu;
   - sistemas sem jogos ficam ocultos e reaparecem sozinhos quando recebem jogos (os que você ocultou à mão continuam
     ocultos).
@@ -73,6 +84,22 @@ bash /storage/roms/Anbernic-RGDSi-Menu/install.sh --name "Seu nome"
 | `--force` | Instala mesmo se não detectar RG DS + ROCKNIX (por sua conta) |
 
 O registro fica em `/storage/.config/rgdsi-menu/install.log`.
+
+### Boot mais rápido (opcional, por SSH)
+
+O U-Boot do ROCKNIX espera 2 s antes de carregar o sistema, e o LED só acende depois disso. Esta ferramenta troca
+essa espera para 0 (muda 1 byte do U-Boot no cartão e a verificação sha256 dele). Ela não roda no instalador:
+
+```sh
+T=/storage/.config/emulationstation/themes/dii-ess-aye/tools
+python3 $T/uboot_bootdelay.py check          # só mostra o valor atual
+python3 $T/uboot_bootdelay.py set 0 --yes    # grava; antes salva um backup em /storage/.config/rgdsi-menu/
+python3 $T/uboot_bootdelay.py restore /storage/.config/rgdsi-menu/uboot-backup-<data>.img   # volta ao original
+```
+
+Ela mexe na área de boot do cartão: guarde uma cópia do backup no PC. Se algo der errado, o aparelho não liga até
+o backup ser regravado a partir do setor 64 do cartão. Uma atualização do ROCKNIX que troque o U-Boot volta a espera
+de 2 s.
 
 ## Depois de atualizar o ROCKNIX
 

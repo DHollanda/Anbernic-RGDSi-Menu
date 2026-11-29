@@ -114,17 +114,16 @@ else
 fi
 
 # ------------------------------------------------------------------ battery LED
-# ROCKNIX's battery_led_status already shows charging on the amber LED; this makes the upper LED
-# red at 20%, blink red at 15% (stock: 5%) and react 4x faster (checks every 0.25 s).
+# Based on ROCKNIX's battery_led_status (charging still on the amber LED). The upper LED turns red
+# at 20%, blinks at 15%, faster at 10%, faster still at 5% and stays red at 2%; checked every 0.25 s.
 mkdir -p "$SYSTEMD_DIR/batteryledstatus.service.d"
 cat > "$SYSTEMD_DIR/batteryledstatus.service.d/$DROPIN" <<EOF
-# Anbernic RGDSi Menu: red LED at 20%, blinking red at 15%, checked every 0.25 s
+# Anbernic RGDSi Menu: battery LED (red 20%, blinking 15% / 10% / 5%, steady red 2%)
 [Service]
-Environment=THRESHOLD_LOW=20
-Environment=THRESHOLD_CRITICAL=15
-Environment=POLL_INTERVAL=0.25
+ExecStart=
+ExecStart=$THEME_PATH/scripts/battery_led_rgds.sh
 EOF
-say "LED: red at 20%, blinking at 15%, charging on the amber LED"
+say "LED: red at 20%, blinking from 15% (faster at 10% and 5%), steady red at 2%"
 
 # ------------------------------------------------------------------ notifications and font
 mkdir -p "$FONT_DIR" "$(dirname "$MAKO_CONFIG")"

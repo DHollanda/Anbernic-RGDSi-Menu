@@ -54,11 +54,15 @@ def set_es_value(data, kind, name, value):
 def es_settings(undo=False):
     data = ES_SETTINGS.read_text(encoding="utf-8")
     if undo:
-        values = [("string", "ThemeSet", "system-theme"), ("bool", "VolumePopup", "true")]
+        values = [("string", "ThemeSet", "system-theme"), ("bool", "VolumePopup", "true"),
+                  ("string", "ForceSmallScreen", "")]
     else:
         values = [
             ("string", "ThemeSet", "dii-ess-aye"),
             ("string", "FullScreenMenu", "false"),     # menu stays inside the DSi layout
+            # 480 px tall = "small screen" for ES: its sliders become 25% of the 1920 px canvas
+            # (= the whole 480 px menu) and are drawn over their labels. Off: 15% (288 px).
+            ("string", "ForceSmallScreen", "false"),
             ("string", "GameTransitionStyle", "fade"),
             ("string", "PowerSaverMode", "disabled"),  # no wait after the menu is idle
             ("bool", "VolumePopup", "false"),          # ES popup replaced by the DSi volume card
@@ -201,17 +205,32 @@ def name(theme_xml, value):
 FAST_VOLUME = r'''
 ### RGDSi Menu: fast volume. pactl directly (the system.cfg lock of set_setting slept 1 s when
 ### repeats collided), the DSi volume card on every step and audio.volume saved 1 s later.
+### The first step of a press is a relative change sent before anything else (one pactl call), so
+### the sound changes at once; the real level is read back afterwards for the card and the repeats.
 VOL_STATE=/tmp/rgds-volume
-fast_volume_init() {
-  local v
-  v=$(pactl get-sink-volume @DEFAULT_SINK@ 2>/dev/null | grep -o "[0-9]*%" | head -n1 | tr -d "%")
-  [ -z "${v}" ] && v=$(get_setting "audio.volume")
-  [ -z "${v}" ] && v=50
-  echo "${v}" > "${VOL_STATE}"
+fast_volume_done() {  # $1 = level now set: remember it, show the card, save it 1 s later
+  echo "${1}" > "${VOL_STATE}"
+  @NOTIFY@ "${1}" >/dev/null 2>&1 &
+  ( sleep 1; read -r s < "${VOL_STATE}"; [ "${s}" = "${1}" ] && set_setting "audio.volume" "${1}" ) >/dev/null 2>&1 &
 }
-fast_volume() {
+fast_volume_first() {
+  local v out
+  case ${1} in
+    up)   pactl -- set-sink-volume @DEFAULT_SINK@ +5% >/dev/null 2>&1 ;;
+    down) pactl -- set-sink-volume @DEFAULT_SINK@ -5% >/dev/null 2>&1 ;;
+  esac
+  out=$(pactl get-sink-volume @DEFAULT_SINK@ 2>/dev/null)
+  if [[ ${out} =~ ([0-9]+)% ]]; then v=${BASH_REMATCH[1]}; else v=$(get_setting "audio.volume"); fi
+  [ -z "${v}" ] && v=50
+  if [ "${v}" -gt 100 ]; then
+    v=100
+    pactl -- set-sink-volume @DEFAULT_SINK@ 100% >/dev/null 2>&1
+  fi
+  fast_volume_done "${v}"
+}
+fast_volume() {  # repeats while the button is held: absolute steps from the remembered level
   local v
-  v=$(cat "${VOL_STATE}" 2>/dev/null)
+  { read -r v < "${VOL_STATE}"; } 2>/dev/null
   [ -z "${v}" ] && v=50
   case ${1} in
     up)   v=$(( v + 5 )) ;;
@@ -219,10 +238,8 @@ fast_volume() {
   esac
   [ "${v}" -lt 0 ] && v=0
   [ "${v}" -gt 100 ] && v=100
-  echo "${v}" > "${VOL_STATE}"
   pactl -- set-sink-volume @DEFAULT_SINK@ "${v}%" >/dev/null 2>&1
-  @NOTIFY@ "${v}" >/dev/null 2>&1 &
-  ( sleep 1; [ "$(cat "${VOL_STATE}" 2>/dev/null)" = "${v}" ] && set_setting "audio.volume" "${v}" ) >/dev/null 2>&1 &
+  fast_volume_done "${v}"
 }
 
 '''
@@ -243,8 +260,9 @@ def input_sense(stock, output, notify):
     data = data.replace(anchor, FAST_VOLUME.replace("@NOTIFY@", notify).lstrip("\n") + anchor, 1)
     data, n = re.subn(r"^([ \t]*)volume \$\{direction\}[ \t]*$", r"\1fast_volume ${direction}", data, flags=re.M)
     steps.append(n >= 2)
-    data = re.sub(r"^([ \t]*)# Initial volume adjustment\n([ \t]*)fast_volume",
-                  r"\1# Initial volume adjustment\n\2fast_volume_init\n\2fast_volume", data, count=1, flags=re.M)
+    data, n = re.subn(r"^([ \t]*)# Initial volume adjustment\n([ \t]*)fast_volume ",
+                      r"\1# Initial volume adjustment\n\2fast_volume_first ", data, count=1, flags=re.M)
+    steps.append(n == 1)
     data, n = re.subn(r'^([ \t]*)CUR_VOLUME=\$\(get_setting "audio\.volume"\)\n[ \t]*/usr/bin/mako-notify "Volume: \$\{CUR_VOLUME\}%" -no-es[ \t]*$',
                       r"\1: # RGDSi Menu: the DSi card is shown on every step", data, flags=re.M)
     steps.append(n >= 1)
