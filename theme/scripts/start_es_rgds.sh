@@ -2,8 +2,9 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Copyright (C) 2024 ROCKNIX (https://github.com/ROCKNIX)
 
-### setup is the same
-. $(dirname $0)/es_settings
+### Same setup as ROCKNIX's start_es.sh. This file replaces it through
+### /storage/.config/system.d/essway.service.d/rgdsi-menu.conf (installed by install.sh).
+. /usr/bin/es_settings
 
 DSI_STARTUP_SOUND=/storage/.config/emulationstation/themes/dii-ess-aye/assets/sounds/originals/startup.wav
 
@@ -23,6 +24,15 @@ swaymsg workspace 1 >/dev/null 2>&1 || true
 THEME_XML=/storage/.config/emulationstation/themes/dii-ess-aye/theme-rgds.xml
 THEME_DIR=/storage/.config/emulationstation/themes/dii-ess-aye
 python3 /storage/.config/emulationstation/themes/dii-ess-aye/scripts/update_rgds_date.py "$THEME_XML"
+# Hide systems without games (the 3DS tab stays visible even when empty); systems hidden by hand stay hidden.
+# Runs during the boot animation; ES only starts after it finishes (max 10 s).
+alive() {  # running and not a zombie
+    local state
+    state=$(awk '{print $3}' "/proc/$1/stat" 2>/dev/null)
+    [ -n "$state" ] && [ "$state" != "Z" ]
+}
+python3 "$THEME_DIR/tools/rgdsi_config.py" visibility >/dev/null 2>&1 &
+VISIBILITY_PID=$!
 
 # sem animacao (ES reiniciado depois do boot): som normal; no boot ele toca junto da animacao
 if [ -e /tmp/rgds-startup-shown ] && [ -f "${DSI_STARTUP_SOUND}" ] && command -v paplay >/dev/null 2>&1; then
@@ -55,18 +65,31 @@ if [ ! -e "$STARTUP_SHOWN" ] && command -v mpv >/dev/null 2>&1 \
         "$SPLASH/startup_bottom_anim.png" >/dev/null 2>&1 &
     STARTUP_BOTTOM_PID=$!
     splash_window rgds-splash-bottom
-    for s in top bottom; do
-        echo '{"command":["set_property","pause",false]}' | socat - "UNIX-CONNECT:/tmp/rgds-splash-$s.sock" >/dev/null 2>&1 &
-    done
+    splash_unpause() {  # retry: the IPC socket can appear a little after the window
+        for _ in $(seq 1 20); do
+            echo '{"command":["set_property","pause",false]}' \
+                | timeout 1 socat - "UNIX-CONNECT:/tmp/rgds-splash-$1.sock" 2>/dev/null | grep -q success && return 0
+            sleep 0.05
+        done
+        return 1
+    }
+    splash_unpause top & splash_unpause bottom &
     if [ -f "${DSI_STARTUP_SOUND}" ] && command -v paplay >/dev/null 2>&1; then
         paplay "${DSI_STARTUP_SOUND}" >/dev/null 2>&1 &
     fi
     STARTUP_SOUND_DONE=1
-    wait "$STARTUP_TOP_PID" 2>/dev/null || true
-    wait "$STARTUP_BOTTOM_PID" 2>/dev/null || true
+    # The animation lasts 3 s. Never block the menu on it: after 6 s the players are killed,
+    # and they are not wait()ed for (a stuck mpv once left a zombie that held the boot forever).
+    for _ in $(seq 1 60); do
+        alive "$STARTUP_TOP_PID" || alive "$STARTUP_BOTTOM_PID" || break
+        sleep 0.1
+    done
+    kill -9 "$STARTUP_TOP_PID" "$STARTUP_BOTTOM_PID" 2>/dev/null || true
     rm -f /tmp/rgds-splash-top.sock /tmp/rgds-splash-bottom.sock
     swaymsg workspace 1 >/dev/null 2>&1
 fi
+
+for _ in $(seq 1 100); do alive "$VISIBILITY_PID" || break; sleep 0.1; done
 
 # Claude: botoes do controle chegam ao ES mesmo sem foco do sway (nao remover).
 export SDL_JOYSTICK_ALLOW_BACKGROUND_EVENTS=1
